@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PicklePlay | Book Courts</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family:'Poppins', sans-serif;
+            background:#f4f6f5;
+            color:#333;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background:#0e5c36;
+            color:white;
+            padding:18px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h2 { font-weight: 600; letter-spacing: 1px; }
+
+        nav a {
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover { opacity: 0.8; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+            url("https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop") center/cover no-repeat;
+            color:white;
+            text-align:center;
+            padding:140px 20px;
+        }
+
+        .hero h1 { font-size:clamp(32px, 5vw, 48px); margin-bottom:10px; font-weight: 600; }
+        .hero p { font-size: 18px; margin-bottom: 30px; opacity: 0.9; }
+
+        .search-box {
+            background:white;
+            padding:15px;
+            display:inline-flex;
+            gap:10px;
+            border-radius:12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:6px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-box button {
+            background:#0e5c36;
+            color:white;
+            border:none;
+            padding:12px 24px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover { background: #0a4629; }
+
+        /* SECTION */
+        .section {
+            padding:80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align:center;
+        }
+
+        .section h2 { margin-bottom: 40px; font-size: 28px; color: #0e5c36; }
+
+        .cards {
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap:30px;
+            justify-content:center;
+        }
+
+        .card {
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { 
+            transform:translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 220px;
+            background: #e0e0e0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card img {
+            width:100%;
+            height:100%;
+            object-fit:cover; /* This ensures the image covers the area without stretching */
+            display:block;
+            transition: transform 0.5s;
+        }
+
+        .card:hover img { transform: scale(1.05); }
+
+        .card-content { padding:20px; flex-grow: 1; }
+
+        .card-content h3 { font-size: 20px; margin-bottom: 10px; }
+
+        .price {
+            color:#0e5c36;
+            font-size: 1.2rem;
+            font-weight:600;
+            margin:10px 0 20px 0;
+        }
+
+        .card button {
+            background:#0e5c36;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .card button:hover { background: #0a4629; }
+
+        /* FOOTER */
+        footer {
+            background:#0e5c36;
+            color:white;
+            text-align:center;
+            padding:40px 20px;
+            margin-top: 40px;
+        }
+
+        /* MODAL */
+        .modal {
+            display:none;
+            position:fixed;
+            top:0; left:0;
+            z-index: 2000;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.7);
+            justify-content:center;
+            align-items:center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background:white;
+            padding:40px;
+            border-radius:16px;
+            text-align:center;
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-content h3 { color: #0e5c36; margin-bottom: 10px; }
+        .modal-content p { color: #666; margin-bottom: 25px; }
+
+        .modal-content button {
+            background:#0e5c36;
+            color:white;
+            border:none;
+            padding:12px 30px;
+            border-radius:8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .hero { padding: 80px 20px; }
+            .search-box { width: 100%; flex-direction: column; }
+            .search-box input, .search-box select, .search-box button { width: 100%; }
+            nav { display: none; } /* Simplified for mobile demo */
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>PicklePlay</h2>
+    <nav>
+        <a href="#">Discover</a>
+        <a href="#">For Owners</a>
+        <a href="#">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Find & Book Pickleball Courts Nearby</h1>
+    <p>The ultimate platform for the pickleball community.</p>
+
+    <div class="search-box">
+        <input type="text" placeholder="Enter City or Venue">
+        <input type="date">
+        <select>
+            <option>All Skill Levels</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+        <button>Search Now</button>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Featured Courts</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1599586120429-48281b6f0ece?q=80&w=2070&auto=format&fit=crop" alt="Indoor Court">
+            </div>
+            <div class="card-content">
+                <h3>Elite Pickleball Arena</h3>
+                <p>Premium indoor courts with professional lighting and climate control.</p>
+                <p class="price">₹400 / hour</p>
+                <button onclick="openModal()">Book Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop" alt="Outdoor Court">
+            </div>
+            <div class="card-content">
+                <h3>City Sports Complex</h3>
+                <p>Standard outdoor courts perfect for morning sessions and local tournaments.</p>
+                <p class="price">₹350 / hour</p>
+                <button onclick="openModal()">Book Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1595435063520-20794179371e?q=80&w=1961&auto=format&fit=crop" alt="Private Club">
+            </div>
+            <div class="card-content">
+                <h3>Greenfield Club</h3>
+                <p>Exclusive members club featuring luxury amenities and pro coaching.</p>
+                <p class="price">₹500 / hour</p>
+                <button onclick="openModal()">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 PicklePlay | The Premier Court Booking Platform</p>
+</footer>
+
+<div class="modal" id="bookingModal">
+    <div class="modal-content">
+        <div style="font-size: 50px; margin-bottom: 10px;">✅</div>
+        <h3>Booking Confirmed!</h3>
+        <p>Your court has been reserved successfully. A confirmation email has been sent.</p>
+        <button onclick="closeModal()">Great, thanks!</button>
+    </div>
+</div>
+
+<script>
+function openModal(){
+    document.getElementById("bookingModal").style.display="flex";
+    document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+}
+function closeModal(){
+    document.getElementById("bookingModal").style.display="none";
+    document.body.style.overflow = "auto";
+}
+
+// Close modal if clicking outside the content
+window.onclick = function(event) {
+    const modal = document.getElementById("bookingModal");
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+</script>
+
+</body>
+</html>
